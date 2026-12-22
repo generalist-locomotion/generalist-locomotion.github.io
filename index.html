@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BM130PWZB5"></script>
@@ -11,484 +11,235 @@
     gtag('config', 'G-BM130PWZB5');
   </script>
   <meta charset="utf-8">
-  <meta name="description" content="LocoFormer">
-  <meta name="keywords" content="Locomotion, Biomechanics, Energetics, Reinforcement Learning, Emergent Behaviors, Foundation Models, Robotics">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LocoFormer</title>
+  <meta name="description" content="LocoFormer is a generalist omni-bodied locomotion model that can control previously unseen legged and wheeled robots, even without precise knowledge of their kinematics.">
+  <meta name="keywords" content="Locomotion, Biomechanics, Energetics, Reinforcement Learning, Emergent Behaviors, Foundation Models, Robotics">
+  <meta name="theme-color" content="#f4f0e8">
+  <meta property="og:title" content="LocoFormer: Generalist Locomotion via Long-Context Adaptation">
+  <meta property="og:description" content="LocoFormer is a generalist omni-bodied locomotion model that can control previously unseen legged and wheeled robots, even without precise knowledge of their kinematics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://generalist-locomotion.github.io/">
+  <meta property="og:image" content="https://generalist-locomotion.github.io/resources/posters/demo_Go2W.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>LocoFormer: Generalist Locomotion via Long-Context Adaptation</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
-        rel="stylesheet">
-
-  <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
-  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
-  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-
-  <script src="https://www.youtube.com/iframe_api"></script>
-  <script src="./static/js/ajax.googleapis.com_ajax_libs_jquery_3.5.1_jquery.min.js"></script>
-  <script src="./static/js/isInViewport.min.js"></script>
-  <script defer src="./static/js/fontawesome.all.min.js"></script>
-  <script src="./static/js/bulma-carousel.min.js"></script>
-  <script src="./static/js/bulma-slider.min.js"></script>
-  <script src="./static/js/index.js"></script>
-
-  <link rel="icon" href="./skild_logo_new.svg" type="image/x-icon" sizes="16x16"/>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./static/css/style.css">
+  <link rel="icon" href="./skild_logo_new.svg" type="image/svg+xml">
+  <script defer src="./static/js/main.js"></script>
 </head>
+
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<section class="hero">
-  <div class="hero-body no-bottom-padding">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">
-            LocoFormer: Generalist Locomotion via <br> Long-Context Adaptation
-          </h1>
-            <div class="is-size-4 publication-authors">
-              <span class="author-block">
-                <a target="_blank" href="https://minliu01.github.io/">Min Liu</a>&nbsp;&nbsp;
-                <a target="_blank" href="https://www.cs.cmu.edu/~dpathak/">Deepak Pathak</a>&nbsp;&nbsp;
-                <a target="_blank" href="https://anag.me/">Ananye Agarwal</a>
-                <br> 
-                <span style="display: block; height: 20px;"></span>
-                <center>
-                  <div class="image-row">
-                    <a href="https://www.skild.ai/">
-                      <img src="./resources/figures/skild_logo.jpg" width="180px"></img>
-                    </a>
-                  </div>
-                </center>
-                <span style="display: block; height: 15px;"></span>
-              </span>
-            </div>
-            <div class="is-size-4 conference-info" style="margin:10px;">
-              <span class="brmod" style="color:rgb(183, 0, 0)">
-                <b style="font-weight:500;">CoRL 2025 (Best Paper Award Finalist)</b>
-              </span>
-            </div>
-          <div class="column has-text-centered">
-            <div class="publication-links">
-              <!-- PDF Link. -->
-              <span class="link-block">
-                <a target="_blank" href="resources/locoformer_corl_2025.pdf"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
-              <!-- arXiv Link. -->
-              <span class="link-block">
-                <a target="_blank" href="http://arxiv.org/abs/2509.23745"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="ai ai-arxiv"></i>
-                  </span>
-                  <span>arXiv</span>
-                </a>
-              </span>
-              <!-- Video Link. -->
-              <span class="link-block">
-                <a target="_blank" href="https://youtu.be/_fQ1FwRj4ME"
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-youtube"></i>
-                  </span>
-                  <span>Video</span>
-                </a>
-              </span>
-              <!-- twitter Link. -->
-              <!-- <span class="link-block">
-                <a target="_blank" href=""
-                   class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fab fa-twitter"></i>
-                  </span>
-                  <span>Summary</span>
-                </a>
-              </span> -->
-              <!--  Blog Link. -->
-              <span class="link-block">
-                <a target="_blank" href="https://www.skild.ai/blogs/omni-bodied"
-                  class="external-link button is-normal is-rounded is-dark">
-                  <span class="icon">
-                      <i class="fa fa-rss"></i>
-                  </span>
-                  <span>Blog</span>
-                  </a>
-              </span>
-            </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="header-name" href="#top">LocoFormer</a>
+      <nav aria-label="Main navigation">
+        <a href="#results">Results</a>
+        <a href="#method">Method</a>
+        <a href="#BibTeX">BibTeX</a>
+      </nav>
+    </div>
+  </header>
 
-          </div>
-          </div>
+  <div class="container layout">
+  <nav class="toc" aria-label="Table of contents">
+    <a class="toc-title" href="#top">LocoFormer</a>
+    <ul>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#results">Emergent Adaptation</a>
+        <ul>
+          <li><a href="#large-disturbances">Large Disturbances</a></li>
+          <li><a href="#across-trials">Across Trials</a></li>
+          <li><a href="#humanoid-walking">Humanoid Walking</a></li>
+          <li><a href="#specialist-policy">Specialist Policy</a></li>
+        </ul>
+      </li>
+      <li><a href="#method">Overview</a></li>
+      <li><a href="#failure-cases">Failure Cases</a></li>
+      <li><a href="#press-coverage">Media</a></li>
+      <li><a href="#BibTeX">BibTeX</a></li>
+    </ul>
+  </nav>
 
-          </div>
+  <main id="main">
+    <section class="intro" id="top">
+      <div class="tags">
+        <span>CoRL 2025</span>
+        <span class="award-tag">Best Paper Award Finalist</span>
+      </div>
+      <h1>LocoFormer: Generalist Locomotion via Long-Context Adaptation</h1>
+      <div class="byline">
+        <p><a href="https://minliu01.github.io/">Min Liu</a>, <a href="https://www.cs.cmu.edu/~dpathak/">Deepak Pathak</a>, <a href="https://anag.me/">Ananye Agarwal</a></p>
+        <a class="affiliation" href="https://www.skild.ai/"><img src="./resources/figures/skild_logo.jpg" width="480" height="135" alt="Skild AI"></a>
+      </div>
+      <div class="paper-links">
+        <a href="./resources/locoformer_corl_2025.pdf">Paper</a>
+        <a href="https://arxiv.org/abs/2509.23745">arXiv</a>
+        <a href="https://youtu.be/_fQ1FwRj4ME">Video</a>
+        <a href="https://www.skild.ai/blogs/omni-bodied">Blog</a>
+      </div>
+      <div class="main-video">
+        <iframe src="https://www.youtube.com/embed/_fQ1FwRj4ME?si=T-HSa6SsYQwfDSp_" title="LocoFormer overview video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section class="section stack" id="abstract">
+      <h2>Abstract</h2>
+      <p>Modern locomotion controllers are manually tuned for specific embodiments. We present <i>LocoFormer</i>, a generalist omni-bodied locomotion model that can control previously unseen legged and wheeled robots, even without precise knowledge of their kinematics. LocoFormer is able to adapt to changes in morphology and dynamics at test time. We find that two key choices enable adaptation. First, we train massive scale RL on procedurally generated robots with aggressive domain randomization. Second, in contrast to previous policies that are myopic with short context lengths, we extend context by orders of magnitude to span episode boundaries. We deploy the same LocoFormer to varied robots and show robust control even with large disturbances such as weight change and motor failures. In extreme scenarios, we see emergent adaptation across episodes, LocoFormer learns from falls in early episodes to improve control strategies in later ones. We believe that this simple, yet general recipe can be used to train foundation models for other robotic skills in the future.</p>
+    </section>
+
+    <section class="section" id="results">
+      <h2>Emergent Adaptation Behaviors</h2>
+      <p class="same-policy">We control all the robots with the same LocoFormer policy.</p>
+
+      <div class="result" id="large-disturbances">
+        <h3>Adaptation to Large Disturbances</h3>
+        <p class="lede">LocoFormer begins without precise knowledge about the target embodiment, and dynamically builds stable, embodiment-specific representations online. When facing large disturbances—such as morphology change, motor failures, or weight change—it has the ability to rebuild such representations to achieve online adaptation.</p>
+        <div class="video-grid">
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2_morphology.jpg" src="./resources/videos_compressed/demo_Go2_morphology.mp4"></video>
+            <figcaption><strong>Go2.</strong> Lower legs tied</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2_stilt.jpg" src="./resources/videos_compressed/demo_Go2_stilt.mp4"></video>
+            <figcaption><strong>Go2.</strong> Walking on stilts</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2W_morphology.jpg" src="./resources/videos_compressed/demo_Go2W_morphology.mp4"></video>
+            <figcaption><strong>Go2-W.</strong> One leg locked</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2W-biped.jpg" src="./resources/videos_compressed/demo_Go2W-biped.mp4"></video>
+            <figcaption><strong>Go2-W, bipedal.</strong> Locked wheels and uneven terrain</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2_biped.jpg" src="./resources/videos_compressed/demo_Go2_biped.mp4"></video>
+            <figcaption><strong>Go2, bipedal.</strong> New weight and center of mass</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_G1_push.jpg" src="./resources/videos_compressed/demo_G1_push.mp4"></video>
+            <figcaption><strong>G1.</strong> Pushes while walking</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2W.jpg" src="./resources/videos_compressed/demo_Go2W.mp4"></video>
+            <figcaption><strong>Go2-W.</strong> Wheels locked and unlocked</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2_morphology2.jpg" src="./resources/videos_compressed/demo_Go2_morphology2.mp4"></video>
+            <figcaption><strong>Go2.</strong> One knee locked</figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="section" style="padding-bottom: 0">
-  <div class="container">
-    <div id="method_video" class="columns is-centered has-text-centered">
-      <div class="column is-two-thirds no-bottom-padding">
-          <iframe height="500" src="https://www.youtube.com/embed/_fQ1FwRj4ME?si=T-HSa6SsYQwfDSp_" title="YouTube video player" frameborder="0" style="border: 1px solid #bbb; border-radius: 10px; width: 100%;" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-bottom: 0">
-  <div class="container">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-two-thirds">
-        <h2 class="title is-2">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            Modern locomotion controllers are manually tuned for specific embodiments. We present <i>LocoFormer</i>, a generalist omni-bodied locomotion model that can control previously unseen legged and wheeled robots, even without precise knowledge of their kinematics. LocoFormer is able to adapt to changes in morphology and dynamics at test time. We find that two key choices enable adaptation. First, we train massive scale RL on procedurally generated robots with aggressive domain randomization. Second, in contrast to previous policies that are myopic with short context lengths, we extend context by orders of magnitude to span episode boundaries. We deploy the same LocoFormer to varied robots and show robust control even with large disturbances such as weight change and motor failures. In extreme scenarios, we see emergent adaptation across episodes, LocoFormer learns from falls in early episodes to improve control strategies in later ones. We believe that this simple, yet general recipe can be used to train foundation models for other robotic skills in the future.
-          </p>
+      <div class="result" id="across-trials">
+        <h3>Adaptation Across Trials</h3>
+        <p class="lede">LocoFormer learns continuously through online experience. The policy can learn from falls in early trials to improve control strategies in later ones. Once an effective strategy is discovered, LocoFormer retains and leverages it in future trials.</p>
+        <div class="video-grid">
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_Go2_across_trial.jpg" src="./resources/videos_compressed/demo_Go2_across_trial.mp4"></video>
+            <figcaption><strong>Go2, bipedal.</strong> Success on the third trial</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_H1_across_trial.jpg" src="./resources/videos_compressed/demo_H1_across_trial.mp4"></video>
+            <figcaption><strong>H1.</strong> Second trial inherits memory from the first</figcaption>
+          </figure>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="section">
-  <section class="section">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-full-width">
-          <h2 class="title is-4" style="text-align: center; color:rgb(183, 0, 0)">We control all the robots with the same LocoFormer policy.</h2>
-        </div> 
+      <div class="result" id="humanoid-walking">
+        <h3>Robust Humanoid Walking</h3>
+        <p class="lede">LocoFormer effectively adapts to diverse humanoid morphologies, enabling robust and stable walking performance.</p>
+        <div class="video-grid">
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_H1.jpg" src="./resources/videos_compressed/demo_H1.mp4"></video>
+            <figcaption><strong>H1.</strong> Walking</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/demo_G1_walking.jpg" src="./resources/videos_compressed/demo_G1_walking.mp4"></video>
+            <figcaption><strong>G1.</strong> Walking</figcaption>
+          </figure>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2" style="text-align: center; padding-bottom: 10px;">Emergent Adaptation Behaviors</h2>
-       
-        <h3 class="title is-3" style="text-align: center; padding-bottom: 10px;">Adaptation to Large Disturbances</h3>
-
-        <tr>
-          <td>
-            <h2 class="subtitle">
-              LocoFormer begins without precise knowledge about the target embodiment, and dynamically builds stable, embodiment-specific representations online. When facing large disturbances—such as morphology change, motor failures, or weight change—it has the ability to rebuild such representations to achieve online adaptation.
-            </h2>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2_morphology.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2_stilt.mp4" width="100%"
-                        style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2W_morphology.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2W-biped.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2_biped.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_G1_push.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2W.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2_morphology2.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-        <br>
-
-         
-        <h3 class="title is-3" style="text-align: center; padding-bottom: 10px;">Adaptation Across Trials</h3>
-
-        <tr>
-          <td>
-            <h2 class="subtitle">
-              LocoFormer learns continuously through online experience. The policy can learn from falls in early trials to improve control strategies in later ones. Once an effective strategy is discovered, LocoFormer retains and leverages it in future trials.
-            </h2>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_Go2_across_trial.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_H1_across_trial.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-        <br>
-
-
-        <h3 class="title is-3" style="text-align: center; padding-bottom: 10px;">Robust Humanoid Walking</h3>
-
-        <tr>
-          <td>
-            <h2 class="subtitle">
-              LocoFormer effectively adapts to diverse humanoid morphologies, enabling robust and stable walking performance.
-            </h2>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_H1.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/demo_G1_walking.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-        <br>
-
-        <h3 class="title is-3" style="text-align: center; padding-bottom: 10px;">Specialist Policy Fails to Adapt</h3>
-
-        <tr>
-          <td>
-            <h2 class="subtitle">
-              LocoFormer's adaptability stems from long-term memory and large-scale reinforcement learning on diverse morphologies with aggressive domain randomization. In contrast, policies specialized for a single embodiment typically fail to adapt effectively to significant morphological changes.
-            </h2>
-          </td>
-        </tr>
-
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/specialist_Go2_1.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/specialist_Go2_2.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-
-      </div> 
-    </div>
-  </div>
-</section>
-
-
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2" style="text-align: center; padding-bottom: 10px;">LocoFormer Overview</h2>
-        <tr>
-          <td>
-              <h2 class="subtitle">
-                    To enable long-context adaptation, we allow LocoFormer to attend to states from prior trials. We use a transformer-XL backbone, that divides context into fixed-length segments. When processing the current segment, keys and values are also computed from states in the previous (cached) segment as well, but gradients are not propagated (<span style="color:rgb(100,100,255)">blue lines</span>). As the number of layers increases, this allows the TXL to use information even segments prior to the cached one (<span style="color:rgb(75, 217, 75)">green lines</span>). During training, we let the policy run multiple trials in an episode. Memory persists across trials, and the objective is to maximize the expected cumulative reward across the entire episode.
-              </h2>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="row">
-              <img src="./resources/figures/method_fig.png" width="85%"
-            style="border-radius:10px; display: block; margin: 0 auto;"></img>
-            </div>
-            <br>
-            <br>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                <h2 class="subtitle">
-                  We train LocoFormer with large-scale RL on a variety of procedurally generated robots with aggressive domain randomization.
-                </h2>
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/sim_training.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <h2 class="subtitle">
-                  LocoFormer can be deployed to a wide variety of previously unseen robots, requiring just minutes for setup and seconds to adapt.
-                </h2>
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/sim_eval.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-          </td>
-        </tr>
-      </div> 
-    </div>
-  </div>
-</section>
-
-
-
-
-<section class="section">
-  <div class="container">
-    <div class="columns is-centered">
-      <div class="column is-full-width">
-        <h2 class="title is-2" style="text-align: center; padding-bottom: 10px;">Failure Cases</h2>
-        <tr>
-          <td>
-              <h2 class="subtitle">
-                  In certain challenging morphologies, LocoFormer may not adapt quickly enough to sudden online disturbances. This occurs partly because, during training, the robot’s morphology and specific physical properties—such as the center of mass—remain fixed throughout each episode. Nevertheless, after such failures, LocoFormer can initiate a new trial and quickly adapt by leveraging memory from previous unsuccessful experiences.
-              </h2>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="row">
-              <div class="col">
-                  <video controls playsinline autoplay loop muted src="./resources/videos_compressed/failure_case_Go2_biped.mp4" width="100%"
-                         style="border-radius:10px; "></video>
-              </div>
-              <div class="col">
-                <video controls playsinline autoplay loop muted src="./resources/videos_compressed/failure_case_Go2W_biped.mp4" width="100%"
-                       style="border-radius:10px; "></video>
-              </div>
-            </div>
-            <br>
-
-          </td>
-        </tr>
-      </div> 
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <h2 class="title is-2" style="text-align: center;" id="press-coverage">Media</h2>
-    <br>
-    <div class="columns is-centered">
-      <div class="column is-centered has-text-centered">
-        <a target="_blank" href="https://www.wired.com/story/this-ai-powered-robot-keeps-going-even-if-you-attack-it-with-a-chainsaw/">
-          <img src="resources/figures/Wired_logo.svg" width="20%"></img>
-        </a>
+      <div class="result" id="specialist-policy">
+        <h3>Specialist Policy Fails to Adapt</h3>
+        <p class="lede">LocoFormer's adaptability stems from long-term memory and large-scale reinforcement learning on diverse morphologies with aggressive domain randomization. In contrast, policies specialized for a single embodiment typically fail to adapt effectively to significant morphological changes.</p>
+        <div class="video-grid">
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/specialist_Go2_1.jpg" src="./resources/videos_compressed/specialist_Go2_1.mp4"></video>
+            <figcaption><strong>Go2 specialist.</strong> Falls after a morphology change</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/specialist_Go2_2.jpg" src="./resources/videos_compressed/specialist_Go2_2.mp4"></video>
+            <figcaption><strong>Go2 specialist.</strong> One knee locked</figcaption>
+          </figure>
+        </div>
       </div>
-  </div>
-</section>
+    </section>
 
-<section class="section" id="BibTeX">
-  <div class="container content">
-    <h2 class="titile">BibTeX</h2>
-    <pre><code>@inproceedings{liulocoformer,
+    <section class="section" id="method">
+      <h2>LocoFormer Overview</h2>
+      <p class="lede">To enable long-context adaptation, we allow LocoFormer to attend to states from prior trials. We use a transformer-XL backbone, that divides context into fixed-length segments. When processing the current segment, keys and values are also computed from states in the previous (cached) segment as well, but gradients are not propagated (<span class="line-blue">blue lines</span>). As the number of layers increases, this allows the TXL to use information even segments prior to the cached one (<span class="line-green">green lines</span>). During training, we let the policy run multiple trials in an episode. Memory persists across trials, and the objective is to maximize the expected cumulative reward across the entire episode.</p>
+      <figure class="method-figure">
+        <img src="./resources/figures/method_fig.png" width="3284" height="1640" loading="lazy" alt="LocoFormer architecture: a Transformer-XL policy attends to cached segments that span multiple trials within an episode.">
+      </figure>
+        <div class="video-grid">
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/sim_training.jpg" src="./resources/videos_compressed/sim_training.mp4"></video>
+            <figcaption>We train LocoFormer with large-scale RL on a variety of procedurally generated robots with aggressive domain randomization.</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/sim_eval.jpg" src="./resources/videos_compressed/sim_eval.mp4"></video>
+            <figcaption>LocoFormer can be deployed to a wide variety of previously unseen robots, requiring just minutes for setup and seconds to adapt.</figcaption>
+          </figure>
+        </div>
+    </section>
+
+    <section class="section" id="failure-cases">
+      <h2>Failure Cases</h2>
+      <p class="lede">In certain challenging morphologies, LocoFormer may not adapt quickly enough to sudden online disturbances. This occurs partly because, during training, the robot’s morphology and specific physical properties—such as the center of mass—remain fixed throughout each episode. Nevertheless, after such failures, LocoFormer can initiate a new trial and quickly adapt by leveraging memory from previous unsuccessful experiences.</p>
+        <div class="video-grid">
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/failure_case_Go2_biped.jpg" src="./resources/videos_compressed/failure_case_Go2_biped.mp4"></video>
+            <figcaption><strong>Go2, bipedal.</strong> Fails on the first trial, succeeds on the second</figcaption>
+          </figure>
+          <figure class="card">
+            <video controls playsinline loop muted preload="none" width="1280" height="720" poster="./resources/posters/failure_case_Go2W_biped.jpg" src="./resources/videos_compressed/failure_case_Go2W_biped.mp4"></video>
+            <figcaption><strong>Go2-W, bipedal.</strong> Wheels locked</figcaption>
+          </figure>
+        </div>
+    </section>
+
+    <section class="section stack" id="press-coverage">
+      <h2>Media</h2>
+      <div>
+        <a class="media-logo" href="https://www.wired.com/story/this-ai-powered-robot-keeps-going-even-if-you-attack-it-with-a-chainsaw/"><img src="./resources/figures/Wired_logo.svg" alt="WIRED: This AI-powered robot keeps going even if you attack it with a chainsaw"></a>
+      </div>
+    </section>
+
+    <section class="section stack" id="BibTeX">
+      <h2>BibTeX</h2>
+      <div class="citation">
+        <button class="copy-button" type="button" aria-live="polite" hidden>Copy</button>
+        <pre><code id="bibtex-code">@inproceedings{liulocoformer,
   title={LocoFormer: Generalist Locomotion via Long-context Adaptation},
   author={Liu, Min and Pathak, Deepak and Agarwal, Ananye},
   booktitle={9th Annual Conference on Robot Learning},
   year={2025}
-}
-</code></pre>
+}</code></pre>
+      </div>
+    </section>
+  </main>
   </div>
-</section>
 
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2025 The LocoFormer authors</p>
+    </div>
+  </footer>
 </body>
-
-<script>
-  // Smart autoplay script
-  var mainLoopId = setInterval(function () {
-    $('video').not('#teaser').each(function () {
-      const video = $(this)[0];
-      const $video = $(this);
-
-      const manuallyPaused = $video.data('manuallyPaused') || false;
-
-      if ($video.is(":in-viewport")) {
-        if (!video.paused && !manuallyPaused) {
-          video.play();
-        } else if (video.paused && !manuallyPaused) {
-          video.play();
-        }
-      } else {
-        if (!video.paused) {
-          video.pause();
-        }
-      }
-    });
-  }, 200);
-
-  // Mark manual pause
-  $('video').on('pause', function () {
-    // If paused while in viewport, assume manual
-    if ($(this).is(":in-viewport")) {
-      $(this).data('manuallyPaused', true);
-    }
-  });
-
-  // Clear manual pause on manual play
-  $('video').on('play', function () {
-    $(this).data('manuallyPaused', false);
-  });
-</script>
-
 </html>
